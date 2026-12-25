@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-const API = "http://localhost:4000/api";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
 
 async function api(path, opts = {}, token = null) {
   const isForm = opts.body instanceof FormData;
