@@ -13,7 +13,7 @@ const app = express();
 const PORT           = process.env.PORT || 4000;
 const JWT_SECRET     = process.env.JWT_SECRET || "lexai_secret_2026";
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY;
-const MODEL          = "google/gemini-2.0-flash-exp:free";
+const MODEL          = "openrouter/free";
  
 // ── SIMPLE JSON DATABASE (no sqlite, works on any Node version) ──
 const DB_DIR = path.join(__dirname, "db");
