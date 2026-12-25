@@ -170,9 +170,10 @@ app.post("/api/chat", auth, async (req, res) => {
   allChats.push({ id: makeId(), user_id: req.user.id, document_id, role: "user", message, created_at: new Date().toISOString() });
   writeDB("chats", allChats);
 
-  const docContext = `=== ${doc.original_name} ===\n${doc.text_content.slice(0, 55000)}` +
-    (doc2 ? `\n\n=== COMPARE: ${doc2.original_name} ===\n${doc2.text_content.slice(0, 20000)}` : "");
-
+  const docContext = `=== ${doc.original_name} ===
+${doc.text_content.slice(0, 18000)}` +
+    (doc2 ? `\n\n=== COMPARE: ${doc2.original_name} ===\n${doc2.text_content.slice(0, 5000)}` : "");
+    
   const aiMessages = [
     { role: "user", content: `${SYSTEM_PROMPT}\n\n${docContext}` },
     { role: "assistant", content: "I have read the document and am ready to help with citations." },
