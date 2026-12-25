@@ -187,8 +187,21 @@ app.post("/api/chat", auth, async (req, res) => {
       body: JSON.stringify({ model: MODEL, messages: aiMessages, max_tokens: 4096, temperature: 0.3 }),
     });
     if (!aiRes.ok) { const e = await aiRes.json(); throw new Error(e.error?.message || "AI error"); }
-    const data  = await aiRes.json();
-    const reply = data.choices?.[0]?.message?.content || "No response.";
+    const data = await aiRes.json();
+
+const choice = data.choices?.[0];
+const reply = choice?.message?.content;
+
+if (typeof reply !== "string" || !reply.trim()) {
+  console.error("LEXAI EMPTY AI RESPONSE:", {
+    model: data.model,
+    finish_reason: choice?.finish_reason,
+    usage: data.usage,
+    message: choice?.message
+  });
+
+  throw new Error("AI returned an empty response. Check server logs.");
+}
     const updated = readDB("chats");
     updated.push({ id: makeId(), user_id: req.user.id, document_id, role: "assistant", message: reply, created_at: new Date().toISOString() });
     writeDB("chats", updated);
