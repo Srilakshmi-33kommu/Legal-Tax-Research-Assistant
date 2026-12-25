@@ -1,4 +1,4 @@
-# ⚖️ LexAI — Full Stack (Fixed for Node 25)
+# ⚖️ LexAI — Legal & Tax Research Assistant Full Stack (Fixed for Node 25)
 
 ## ✅ What was fixed
 - Replaced `better-sqlite3` (fails on Node 25) with pure JSON file database
