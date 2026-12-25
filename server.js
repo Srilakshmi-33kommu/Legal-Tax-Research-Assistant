@@ -12,8 +12,8 @@ const fs       = require("fs");
 const app = express();
 const PORT           = process.env.PORT || 4000;
 const JWT_SECRET     = process.env.JWT_SECRET || "lexai_secret_2026";
-const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY;
-const MODEL          = "openrouter/free";
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const MODEL = "openai/gpt-oss-120b";
 
 // ── SIMPLE JSON DATABASE (no sqlite, works on any Node version) ──
 const DB_DIR = path.join(__dirname, "db");
@@ -181,9 +181,9 @@ app.post("/api/chat", auth, async (req, res) => {
   ];
 
   try {
-    const aiRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const aiRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { Authorization: `Bearer ${OPENROUTER_KEY}`, "Content-Type": "application/json", "HTTP-Referer": "https://lexai.app", "X-Title": "LexAI" },
+      headers: { Authorization: `Bearer ${GROQ_API_KEY}`, "Content-Type": "application/json", "HTTP-Referer": "https://lexai.app", "X-Title": "LexAI" },
       body: JSON.stringify({ model: MODEL, messages: aiMessages, max_tokens: 4096, temperature: 0.3 }),
     });
     if (!aiRes.ok) { const e = await aiRes.json(); throw new Error(e.error?.message || "AI error"); }
