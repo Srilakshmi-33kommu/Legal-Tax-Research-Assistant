@@ -233,5 +233,5 @@ app.get("/api/dashboard", auth, (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`\n✅ LexAI Backend running → http://localhost:${PORT}`);
-  console.log(`🔑 API Key: ${OPENROUTER_KEY && !OPENROUTER_KEY.includes("PUT_YOUR") ? "✓ Set" : "❌ MISSING — edit backend/.env"}\n`);
+  console.log(`🔑 API Key: ${GROQ_API_KEY && !GROQ_API_KEY.includes("PUT_YOUR") ? "✓ Set" : "❌ MISSING — edit backend/.env"}\n`);
 });
